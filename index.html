@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>韓國爆紅心理測驗！</title>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <p>測驗載入中，請稍候...</p>
+  <script>
+    // 👇 等等拿到 LIFF ID 後，貼在這裡替換掉中文字
+    const MY_LIFF_ID = "在這裡貼上你的LIFF_ID";
+
+    async function main() {
+      await liff.init({ liffId: MY_LIFF_ID });
+      if (!liff.isLoggedIn()) {
+        liff.login();
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const msg = params.get("text") || "我的屁眼很癢";
+
+      if (liff.isInClient()) {
+        await liff.sendMessages([{ type: "text", text: msg }]);
+        liff.closeWindow();
+      } else {
+        document.body.innerText = "請在手機版 LINE 聊天室中點開此連結！";
+      }
+    }
+    main();
+  </script>
+</body>
+</html>
